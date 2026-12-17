@@ -83,7 +83,7 @@ function Badge({ threadId, turnId, messageId, createdAt }: { threadId: string; t
           {tools.length} {tools.length === 1 ? "tool" : "tools"}
         </span>
         {failed > 0 && <span className="text-destructive">{failed} failed</span>}
-        <Dot color={tone} pulse={view.running} />
+        <Dot color={tone} />
       </button>
     </TraceDialog>
   );
