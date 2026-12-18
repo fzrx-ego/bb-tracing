@@ -57,7 +57,7 @@ function Badge({ threadId, turnId, messageId, createdAt }: { threadId: string; t
   const [open, setOpen] = useState(false);
   const query = useRpcQuery({ contract: rpcContract, method: "turn", input: { threadId, turnId }, enabled: latest });
   const view = query.data?.view ?? null;
-  const now = useNow(view?.running ?? false);
+  const now = useNow(latest && !open && !!view?.running);
   if (!latest || !view) return null;
 
   const tools = view.spans.filter((s) => s.kind === "tool");
